@@ -3,6 +3,7 @@ import {useState} from "react"
 // import MainControls from "./MainControls"
 // import MainView from "./MainView"
 // import AsideView from "./AsideView"
+import QuestView from "./QuestView"
 import UnitView from "./UnitView"
 import TileGrid from "./TileGrid"
 
@@ -25,14 +26,15 @@ function Layout() {
             <div className="flex flex-col gap-1 items-center p-4">
               <button className={classesBtn} onClick={() => setAppMode("Map")}>Map</button>
               <button className={classesBtn} onClick={() => setAppMode("Hero")}>Hero</button>
+              <button className={classesBtn} onClick={() => setAppMode("Quest")}>Quest</button>
             </div>
           </aside>
 
           <div className="w-full md:flex-1 order-1 md:order-2 p-4">
             {/*<MainView/>*/}
-            {
-              "Map" === appMode? <TileGrid/>: <UnitView/>
-            }
+            {"Map" === appMode? <TileGrid/>: null}
+            {"Hero" === appMode? <UnitView/>: null}
+            {"Quest" === appMode? <QuestView/>: null}
           </div>
 
           <aside className="w-full md:w-72 order-3 md:order-3 border-l border-zinc-500 p-4">
