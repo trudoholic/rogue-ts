@@ -1,4 +1,5 @@
 import {useEffect} from "react"
+import toast, {Toaster} from "react-hot-toast"
 import {useGameStatStore} from "../store/useGameStatStore"
 import {useQuestStore} from "../store/useQuestStore"
 
@@ -13,12 +14,13 @@ function GameLogic() {
 
   useEffect(() => {
     if (cnt) {
-      console.log('cnt:', cnt)
+      // console.log('cnt:', cnt)
       quests
         .filter(it => it.active)
         .forEach(it => {
           if (checkQuest(it.gameStat, it.value)) {
             updateQuest(it.id, {active: false})
+            toast(`# ${it.id} ${it.gameStat} ${it.value} #`)
           }
         })
     }
@@ -26,6 +28,7 @@ function GameLogic() {
 
   return (
     <div>
+      <Toaster />
     </div>
 
   )
