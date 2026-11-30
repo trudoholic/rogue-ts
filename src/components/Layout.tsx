@@ -3,6 +3,7 @@ import {useState} from "react"
 // import MainControls from "./MainControls"
 // import MainView from "./MainView"
 // import AsideView from "./AsideView"
+import GameLogic from "./GameLogic"
 import QuestView from "./QuestView"
 import UnitView from "./UnitView"
 import TileGrid from "./TileGrid"
@@ -14,6 +15,8 @@ function Layout() {
 
   return (
     <div className="h-screen flex flex-col overflow-hidden">
+      <GameLogic />
+
       <header className="border-b border-zinc-500 p-4 text-center">
         {/*<HeaderView/>*/}
         Header View
@@ -32,9 +35,9 @@ function Layout() {
 
           <div className="w-full md:flex-1 order-1 md:order-2 p-4">
             {/*<MainView/>*/}
-            {"Map" === appMode? <TileGrid/>: null}
-            {"Hero" === appMode? <UnitView/>: null}
-            {"Quest" === appMode? <QuestView/>: null}
+            {"Map" === appMode? <TileGrid />: null}
+            {"Hero" === appMode? <UnitView />: null}
+            {"Quest" === appMode? <QuestView />: null}
           </div>
 
           <aside className="w-full md:w-72 order-3 md:order-3 border-l border-zinc-500 p-4">
