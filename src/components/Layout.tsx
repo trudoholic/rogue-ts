@@ -10,7 +10,7 @@ import TileGrid from "./TileGrid"
 import StatView from "./StatView"
 
 function Layout() {
-  const [appMode, setAppMode] = useState("Map")
+  const [appMode, setAppMode] = useState("Hero")
 
   const classesBtn = "btn-primary w-full"
 
@@ -28,10 +28,26 @@ function Layout() {
           <aside className="w-full md:w-64 order-2 md:order-1 border-r border-zinc-500 p-4">
             {/*<MainControls/>*/}
             <div className="flex flex-col gap-1 items-center p-4">
-              <button className={classesBtn} onClick={() => setAppMode("Map")}>Map</button>
-              <button className={classesBtn} onClick={() => setAppMode("Hero")}>Hero</button>
-              <button className={classesBtn} onClick={() => setAppMode("Quest")}>Quest</button>
-              <button className={classesBtn} onClick={() => setAppMode("Stat")}>Stat</button>
+              <button
+                className={classesBtn}
+                disabled={"Map" === appMode}
+                onClick={() => setAppMode("Map")}
+              >Map</button>
+              <button
+                className={classesBtn}
+                disabled={"Hero" === appMode}
+                onClick={() => setAppMode("Hero")}
+              >Hero</button>
+              <button
+                className={classesBtn}
+                disabled={"Quest" === appMode}
+                onClick={() => setAppMode("Quest")}
+              >Quest</button>
+              <button
+                className={classesBtn}
+                disabled={"Stat" === appMode}
+                onClick={() => setAppMode("Stat")}
+              >Stat</button>
             </div>
           </aside>
 

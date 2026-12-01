@@ -1,16 +1,28 @@
 import {type TUnit} from "../store/useUnitsStore"
+import {useUnitsStore} from "../store/useUnitsStore"
 
 interface IPawnView {
   unit: TUnit
 }
 
 function PawnView({unit}: IPawnView) {
+  const dropUnit = useUnitsStore(s => s.dropUnit)
+
+  const classPawn = `flex gap-1 border ${
+    "Ally" === unit.status? 'border-green-300': 'border-red-300'
+  } rounded p-4`
+
   return (
-    <div className="flex gap-1 border border-zinc-500 rounded p-4">
-      <p className="text-zinc-300">{unit.name}</p>
+    <div className={classPawn} onClick={() => {
+      console.log(`${unit.name} [${unit.id}]`)
+      if ("Ally" !== unit.status) {
+        dropUnit(unit.id)
+      }
+    }}>
+      <p className="text-zinc-300">{`${unit.name} [${unit.id}]`}</p>
       <p className="text-lime-300">{`HP: ${unit.hp} / ${unit.hpMax}`}</p>
-      <p className="text-blue-300">{`MP: ${unit.mp}`}</p>
-      <p className="text-orange-300">{`XP: ${unit.xp ?? 0}`}</p>
+      {unit.mp ? <p className="text-blue-300">{`MP: ${unit.mp}`}</p>: null}
+      {unit.xp ? <p className="text-orange-300">{`XP: ${unit.xp}`}</p>: null}
     </div>
   )
 }
