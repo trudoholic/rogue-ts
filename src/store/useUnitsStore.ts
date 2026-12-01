@@ -1,16 +1,20 @@
 import { create } from 'zustand'
 
-type TUnit = {
+export type TUnit = {
   id: number
+  name: string
   mp: number
   hp: number
+  hpMax: number
   xp?: number
 }
 
 const heroUnit: TUnit = {
   id: 1,
+  name: "Hero",
   mp: 100,
   hp: 100,
+  hpMax: 100,
   xp: 0,
 }
 

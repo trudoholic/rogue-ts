@@ -1,4 +1,5 @@
 import {useUnitsStore} from "../store/useUnitsStore"
+import PawnView from "./PawnView"
 
 function UnitView() {
   const units = useUnitsStore(s => s.units)
@@ -6,24 +7,19 @@ function UnitView() {
 
   function hit(n:number) {
     const _hp = units[0].hp
-    updateUnit(0, {hp: _hp - n})
+    updateUnit(0, {hp: Math.max(0, _hp - n)})
   }
 
   function heal(n:number) {
-    const _hp = units[0].hp
-    updateUnit(0, {hp: _hp + n})
+    const _hp = units[0].hp, _hpMax = units[0].hpMax
+    updateUnit(0, {hp: Math.min(_hp + n, _hpMax)})
   }
 
   return (
     <div className="flex flex-col gap-1">
-
       {
         units.map(unit => (
-          <div key={unit.id} className="flex gap-1">
-            <p>{unit.hp}</p>
-            <p>{unit.mp}</p>
-            <p>{unit.xp ?? 0}</p>
-          </div>
+          <PawnView key={unit.id} unit={unit}/>
         ))
       }
       <button className={'btn-primary w-25'} onClick={() => hit(10)}>Hit</button>
