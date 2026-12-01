@@ -7,6 +7,7 @@ import GameLogic from "./GameLogic"
 import QuestView from "./QuestView"
 import UnitView from "./UnitView"
 import TileGrid from "./TileGrid"
+import StatView from "./StatView"
 
 function Layout() {
   const [appMode, setAppMode] = useState("Map")
@@ -30,6 +31,7 @@ function Layout() {
               <button className={classesBtn} onClick={() => setAppMode("Map")}>Map</button>
               <button className={classesBtn} onClick={() => setAppMode("Hero")}>Hero</button>
               <button className={classesBtn} onClick={() => setAppMode("Quest")}>Quest</button>
+              <button className={classesBtn} onClick={() => setAppMode("Stat")}>Stat</button>
             </div>
           </aside>
 
@@ -38,6 +40,7 @@ function Layout() {
             {"Map" === appMode? <TileGrid />: null}
             {"Hero" === appMode? <UnitView />: null}
             {"Quest" === appMode? <QuestView />: null}
+            {"Stat" === appMode? <StatView />: null}
           </div>
 
           <aside className="w-full md:w-72 order-3 md:order-3 border-l border-zinc-500 p-4">
