@@ -12,6 +12,10 @@ export type TUnit = {
   xp?: number
 }
 
+export const findUnit = (id: bigint, units: TUnit[]) => {
+  return units.find(it => it.id === id)
+}
+
 const heroUnit: TUnit = {
   id: 1n,
   name: "Hero",
@@ -40,14 +44,15 @@ const unitList: TUnit[] = [heroUnit]
 
 const initialState = {
   units: unitList,
+  activeId: 1n,
 }
 
 type UnitsState = typeof initialState
 
 interface UnitsActions {
-  updateUnit: (idx: number, payload: Partial<TUnit>) => void
   addUnit: () => void
   dropUnit: (id: bigint) => void
+  updateUnit: (id: bigint, payload: Partial<TUnit>) => void
 }
 
 export const useUnitsStore = create<UnitsState & UnitsActions>(
@@ -62,8 +67,8 @@ export const useUnitsStore = create<UnitsState & UnitsActions>(
       {units: state.units.filter(unit => unit.id !== id)}
     )),
 
-    updateUnit: (idx, payload) => set((state) => (
-      {units: state.units.map((unit, i) => (idx === i? {...unit, ...payload}: unit))}
+    updateUnit: (id, payload) => set((state) => (
+      {units: state.units.map(unit => (unit.id === id? {...unit, ...payload}: unit))}
     )),
   })
 )

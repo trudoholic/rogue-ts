@@ -1,19 +1,24 @@
-import {useUnitsStore} from "../store/useUnitsStore"
+import {useUnitsStore, findUnit} from "../store/useUnitsStore"
 import PawnView from "./PawnView"
 
 function UnitView() {
   const units = useUnitsStore(s => s.units)
+  const activeId = useUnitsStore(s => s.activeId)
   const addUnit = useUnitsStore(s => s.addUnit)
   const updateUnit = useUnitsStore(s => s.updateUnit)
 
   function hit(n:number) {
-    const _hp = units[0].hp
-    updateUnit(0, {hp: Math.max(0, _hp - n)})
+    const activeUnit = findUnit(activeId, units)
+    if (activeUnit) {
+      updateUnit(activeId, {hp: Math.max(0, activeUnit.hp - n)})
+    }
   }
 
   function heal(n:number) {
-    const _hp = units[0].hp, _hpMax = units[0].hpMax
-    updateUnit(0, {hp: Math.min(_hp + n, _hpMax)})
+    const activeUnit = findUnit(activeId, units)
+    if (activeUnit) {
+      updateUnit(activeId, {hp: Math.min(activeUnit.hp + n, activeUnit.hpMax)})
+    }
   }
 
   return (

@@ -1,4 +1,4 @@
-import {type TUnit} from "../store/useUnitsStore"
+import {type TUnit, findUnit} from "../store/useUnitsStore"
 import {useUnitsStore} from "../store/useUnitsStore"
 
 interface IPawnView {
@@ -6,19 +6,29 @@ interface IPawnView {
 }
 
 function PawnView({unit}: IPawnView) {
+  const units = useUnitsStore(s => s.units)
+  const activeId = useUnitsStore(s => s.activeId)
   const dropUnit = useUnitsStore(s => s.dropUnit)
+  const updateUnit = useUnitsStore(s => s.updateUnit)
+
+  const dropEnemy = () => {
+    console.log(`${unit.name} [${unit.id}]`)
+    if ("Ally" !== unit.status) {
+      dropUnit(unit.id)
+
+      const activeUnit = findUnit(activeId, units)
+      if (activeUnit) {
+        updateUnit(activeId, {xp: (activeUnit.xp ?? 0) + 1})
+      }
+    }
+  }
 
   const classPawn = `flex gap-1 border ${
     "Ally" === unit.status? 'border-green-300': 'border-red-300'
   } rounded p-4`
 
   return (
-    <div className={classPawn} onClick={() => {
-      console.log(`${unit.name} [${unit.id}]`)
-      if ("Ally" !== unit.status) {
-        dropUnit(unit.id)
-      }
-    }}>
+    <div className={classPawn} onClick={dropEnemy}>
       <p className="text-zinc-300">{`${unit.name} [${unit.id}]`}</p>
       <p className="text-lime-300">{`HP: ${unit.hp} / ${unit.hpMax}`}</p>
       {unit.mp ? <p className="text-blue-300">{`MP: ${unit.mp}`}</p>: null}
