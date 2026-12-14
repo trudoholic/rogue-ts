@@ -1,5 +1,5 @@
 import {useQuestStore} from "../store/useQuestStore"
-import {GS} from "../enums"
+import {GS} from "../data/enums"
 
 let questCnt = 0n
 

@@ -1,5 +1,5 @@
 import {useGameStatStore} from "../store/useGameStatStore"
-import {type TGameStat, GS} from "../enums"
+import {type TGameStat, GS} from "../data/enums"
 
 function StatView() {
   const gameStat = useGameStatStore(s => s.gameStat)

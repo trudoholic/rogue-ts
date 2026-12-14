@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import {type TGameStat} from "../enums"
+import {type TGameStat} from "../data/enums"
 
 let questId = 0n
 
