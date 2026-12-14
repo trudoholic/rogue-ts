@@ -1,4 +1,5 @@
-import {useUnitsStore, findUnit} from "../store/useUnitsStore"
+import {useUnitsStore} from "../store/useUnitsStore"
+import {findUnit} from "../data/mobs"
 import PawnView from "./PawnView"
 
 function UnitView() {

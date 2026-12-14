@@ -1,4 +1,4 @@
-import {type TUnit, findUnit} from "../store/useUnitsStore"
+import {type TUnit, findUnit} from "../data/mobs"
 import {useUnitsStore} from "../store/useUnitsStore"
 
 interface IPawnView {

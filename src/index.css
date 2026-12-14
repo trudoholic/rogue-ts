@@ -3,6 +3,7 @@
 body {
     background-color: var(--color-zinc-700);
     color: var(--color-zinc-200);
+    user-select: none;
 }
 
 .btn-primary {
