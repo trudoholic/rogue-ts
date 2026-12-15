@@ -24,9 +24,40 @@ export const heroUnit: TUnit = {
 
 export const enemyUnit: TUnit = {
   id: 0n,
-  name: "Rat",
+  name: "Enemy",
   status: "Enemy",
   mp: 0,
   hp: 10,
   hpMax: 10,
+}
+
+const mobList: TUnit[] = [
+  {
+    id: 0n,
+    name: "Ant",
+    status: "Enemy",
+    mp: 0,
+    hp: 30,
+    hpMax: 30,
+  },
+  {
+    id: 0n,
+    name: "Dog",
+    status: "Enemy",
+    mp: 0,
+    hp: 20,
+    hpMax: 20,
+  },
+  {
+    id: 0n,
+    name: "Rat",
+    status: "Enemy",
+    mp: 0,
+    hp: 10,
+    hpMax: 10,
+  },
+]
+
+export const rndMob = (): TUnit => {
+  return mobList[Math.floor(mobList.length * Math.random())] ?? enemyUnit
 }

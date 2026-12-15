@@ -1,4 +1,5 @@
 import {type TUnit, findUnit} from "../data/mobs"
+import {useGameStatStore} from "../store/useGameStatStore"
 import {useUnitsStore} from "../store/useUnitsStore"
 
 interface IPawnView {
@@ -6,6 +7,9 @@ interface IPawnView {
 }
 
 function PawnView({unit}: IPawnView) {
+  const updateGameStat = useGameStatStore(s => s.updateGameStat)
+  const incCnt = useGameStatStore(s => s.incCnt)
+
   const units = useUnitsStore(s => s.units)
   const activeId = useUnitsStore(s => s.activeId)
   const dropUnit = useUnitsStore(s => s.dropUnit)
@@ -15,6 +19,10 @@ function PawnView({unit}: IPawnView) {
     console.log(`${unit.name} [${unit.id}]`)
     if ("Ally" !== unit.status) {
       dropUnit(unit.id)
+
+      updateGameStat(`Frag${unit.name}`, 1)
+      updateGameStat('FragTotal', 1)
+      incCnt()
 
       const activeUnit = findUnit(activeId, units)
       if (activeUnit) {

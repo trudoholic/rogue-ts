@@ -1,11 +1,11 @@
 import { create } from 'zustand'
-import {type TUnit, heroUnit, enemyUnit} from "../data/mobs"
+import {type TUnit, heroUnit, rndMob} from "../data/mobs"
 
 let unitId = 1n
 
 const testUnit = (): TUnit => {
   ++unitId
-  return {...enemyUnit, id: unitId}
+  return {...rndMob(), id: unitId}
 }
 
 const unitList: TUnit[] = [heroUnit]
