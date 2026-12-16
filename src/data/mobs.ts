@@ -1,3 +1,5 @@
+import {rnd} from "./utils"
+
 export type TUnit = {
   id: bigint
   name: string
@@ -59,5 +61,5 @@ const mobList: TUnit[] = [
 ]
 
 export const rndMob = (): TUnit => {
-  return mobList[Math.floor(mobList.length * Math.random())] ?? enemyUnit
+  return mobList[rnd(mobList.length)] ?? enemyUnit
 }

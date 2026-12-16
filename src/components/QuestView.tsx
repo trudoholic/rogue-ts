@@ -1,23 +1,33 @@
 import {useQuestStore} from "../store/useQuestStore"
 import {GS} from "../data/enums"
+import {rndMob} from "../data/mobs"
+import {rnd} from "../data/utils"
 
 let questCnt = 0n
 
 function QuestView() {
   const quests = useQuestStore(s => s.quests)
+  const testQuest = useQuestStore(s => s.testQuest)
   const addQuest = useQuestStore(s => s.addQuest)
   const updateQuest = useQuestStore(s => s.updateQuest)
 
-  function testQuest() {
+  function testUpdate() {
     updateQuest(++ questCnt, {active: false})
+  }
+
+  function addRandomQuest() {
+    const key = `Frag${rndMob().name}`
+    const value = rnd(6)
+    addQuest(key, value)
   }
 
   return (
     <div className="flex flex-col gap-1">
 
-      <button className={'btn-primary w-25'} onClick={() => addQuest(GS.foo)}>Add foo</button>
-      <button className={'btn-primary w-25'} onClick={() => addQuest(GS.bar)}>Add bar</button>
-      <button className={'btn-primary w-25'} onClick={testQuest}>Test All</button>
+      <button className={'btn-primary w-25'} onClick={addRandomQuest}>Random</button>
+      <button className={'btn-primary w-25'} onClick={() => testQuest(GS.foo)}>Add foo</button>
+      <button className={'btn-primary w-25'} onClick={() => testQuest(GS.bar)}>Add bar</button>
+      <button className={'btn-primary w-25'} onClick={testUpdate}>Test All</button>
       {
         quests.length? null: <p className={'text-red-500'}>No quests</p>
       }
