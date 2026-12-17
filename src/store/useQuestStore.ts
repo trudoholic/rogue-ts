@@ -3,7 +3,7 @@ import {type TGameStat} from "../data/enums"
 
 let questId = 0n
 
-type TQuest = {
+export type TQuest = {
   id: bigint
   active: boolean
   trophy: boolean

@@ -1,7 +1,8 @@
 import {useQuestStore} from "../store/useQuestStore"
+import TaskView from "./TaskView"
 import {GS} from "../data/enums"
 import {rndMob} from "../data/mobs"
-import {rnd} from "../data/utils"
+import {dice} from "../data/utils"
 
 let questCnt = 0n
 
@@ -17,7 +18,7 @@ function QuestView() {
 
   function addRandomQuest() {
     const key = `Frag${rndMob().name}`
-    const value = rnd(6)
+    const value = dice(6)
     addQuest(key, value)
   }
 
@@ -38,6 +39,12 @@ function QuestView() {
               `# ${it.id} ${it.active} ${it.gameStat} ${it.value} #`
             }</p>
           </div>
+        ))
+      }
+
+      {
+        quests.map(quest => (
+          <TaskView key={quest.id} quest={quest}/>
         ))
       }
       <hr className="border-zinc-500 my-4" />
