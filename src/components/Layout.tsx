@@ -2,8 +2,8 @@ import {useState} from "react"
 // import HeaderView from "./HeaderView"
 // import MainControls from "./MainControls"
 // import MainView from "./MainView"
-// import AsideView from "./AsideView"
 import GameLogic from "./GameLogic"
+import QuestAside from "./QuestAside"
 import QuestView from "./QuestView"
 import UnitView from "./UnitView"
 import TileGrid from "./TileGrid"
@@ -61,7 +61,7 @@ function Layout() {
 
           <aside className="w-full md:w-72 order-3 md:order-3 border-l border-zinc-500 p-4">
             {/*<AsideView/>*/}
-            Aside View
+            {"Quest" === appMode? <QuestAside />: null}
           </aside>
         </div>
       </main>
