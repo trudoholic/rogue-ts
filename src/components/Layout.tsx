@@ -9,8 +9,17 @@ import UnitView from "./UnitView"
 import TileGrid from "./TileGrid"
 import StatView from "./StatView"
 
+export const Mode = {
+  Map: "Map",
+  Quest: "Quest",
+  Stat: "Stat",
+  Unit: "Unit",
+} as const
+
+export type TMode = typeof Mode[keyof typeof Mode]
+
 function Layout() {
-  const [appMode, setAppMode] = useState("Hero")
+  const [appMode, setAppMode] = useState<TMode>(Mode.Unit)
 
   const classesBtn = "btn-primary w-full"
 
@@ -30,39 +39,39 @@ function Layout() {
             <div className="flex flex-col gap-1 items-center p-4">
               <button
                 className={classesBtn}
-                disabled={"Map" === appMode}
-                onClick={() => setAppMode("Map")}
-              >Map</button>
+                disabled={Mode.Map === appMode}
+                onClick={() => setAppMode(Mode.Map)}
+              >{Mode.Map}</button>
               <button
                 className={classesBtn}
-                disabled={"Hero" === appMode}
-                onClick={() => setAppMode("Hero")}
-              >Hero</button>
+                disabled={Mode.Unit === appMode}
+                onClick={() => setAppMode(Mode.Unit)}
+              >{Mode.Unit}</button>
               <button
                 className={classesBtn}
-                disabled={"Quest" === appMode}
-                onClick={() => setAppMode("Quest")}
-              >Quest</button>
+                disabled={Mode.Quest === appMode}
+                onClick={() => setAppMode(Mode.Quest)}
+              >{Mode.Quest}</button>
               <button
                 className={classesBtn}
-                disabled={"Stat" === appMode}
-                onClick={() => setAppMode("Stat")}
-              >Stat</button>
+                disabled={Mode.Stat === appMode}
+                onClick={() => setAppMode(Mode.Stat)}
+              >{Mode.Stat}</button>
             </div>
           </aside>
 
           <div className="w-full md:flex-1 order-1 md:order-2 p-4">
             {/*<MainView/>*/}
-            {"Map" === appMode? <TileGrid />: null}
-            {"Hero" === appMode? <UnitView />: null}
-            {"Quest" === appMode? <QuestView />: null}
-            {"Stat" === appMode? <StatView />: null}
+            {Mode.Map === appMode? <TileGrid />: null}
+            {Mode.Unit === appMode? <UnitView />: null}
+            {Mode.Quest === appMode? <QuestView />: null}
+            {Mode.Stat === appMode? <StatView />: null}
           </div>
 
           <aside className="w-full md:w-72 order-3 md:order-3 border-l border-zinc-500 p-4">
             {/*<AsideView/>*/}
-            {"Hero" === appMode? <UnitAside />: null}
-            {"Quest" === appMode? <QuestAside />: null}
+            {Mode.Unit === appMode? <UnitAside />: null}
+            {Mode.Quest === appMode? <QuestAside />: null}
           </aside>
         </div>
       </main>
